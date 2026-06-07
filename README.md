@@ -1,4 +1,4 @@
-# Dika Pratama — Portfolio Website
+# Budi Irawan — Portfolio Website
 
 Website portofolio personal yang dibangun dengan HTML, CSS, dan JavaScript murni (vanilla).
 
@@ -50,7 +50,7 @@ dengan screenshot proyek asli kamu. Rename jadi:
 
 ### Ganti Nama & Info
 Edit `index.html` — cari dan ganti:
-- `Dika Pratama` → nama kamu
+- `Budi Irawan` → nama kamu
 - `Web Developer & UI/UX Designer` → jabatan kamu
 - Deskripsi, statistik, proyek, pengalaman
 
