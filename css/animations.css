@@ -1,0 +1,263 @@
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+
+/* Keyframes */
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.15); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-ring {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.03); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* =============================================
+   DATA-ANIMATE SYSTEM
+   ============================================= */
+
+[data-animate] {
+  opacity: 0;
+}
+
+[data-animate="fade-up"] {
+  transform: translateY(40px);
+}
+
+[data-animate="fade-left"] {
+  transform: translateX(40px);
+}
+
+[data-animate="fade-right"] {
+  transform: translateX(-40px);
+}
+
+[data-animate].animated {
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 1;
+  transform: none;
+}
+
+/* Staggered cards */
+.project-card:nth-child(1)[data-animate].animated { transition-delay: 0s; }
+.project-card:nth-child(2)[data-animate].animated { transition-delay: 0.08s; }
+.project-card:nth-child(3)[data-animate].animated { transition-delay: 0.16s; }
+.project-card:nth-child(4)[data-animate].animated { transition-delay: 0.24s; }
+.project-card:nth-child(5)[data-animate].animated { transition-delay: 0.32s; }
+.project-card:nth-child(6)[data-animate].animated { transition-delay: 0.4s; }
+
+.stat-card:nth-child(1) { transition-delay: 0s; }
+.stat-card:nth-child(2) { transition-delay: 0.08s; }
+.stat-card:nth-child(3) { transition-delay: 0.16s; }
+.stat-card:nth-child(4) { transition-delay: 0.24s; }
+
+.skill-item:nth-child(1) { transition-delay: 0s; }
+.skill-item:nth-child(2) { transition-delay: 0.04s; }
+.skill-item:nth-child(3) { transition-delay: 0.08s; }
+.skill-item:nth-child(4) { transition-delay: 0.12s; }
+.skill-item:nth-child(5) { transition-delay: 0.16s; }
+.skill-item:nth-child(6) { transition-delay: 0.2s; }
+.skill-item:nth-child(7) { transition-delay: 0.24s; }
+.skill-item:nth-child(8) { transition-delay: 0.28s; }
+.skill-item:nth-child(9) { transition-delay: 0.32s; }
+.skill-item:nth-child(10) { transition-delay: 0.36s; }
+
+/* =============================================
+   FLOATING ELEMENTS
+   ============================================= */
+
+.hero-img-wrapper {
+  animation: float 6s ease-in-out infinite;
+}
+
+.hero-img-ring.ring-1 {
+  animation: pulse-ring 4s ease-in-out infinite;
+}
+
+.hero-img-ring.ring-2 {
+  animation: pulse-ring 4s ease-in-out infinite 2s;
+}
+
+.floating-badge.badge-1 {
+  animation: float 5s ease-in-out infinite 1s;
+}
+
+.floating-badge.badge-2 {
+  animation: float 5s ease-in-out infinite 2s;
+}
+
+/* =============================================
+   SKILL ITEMS HOVER
+   ============================================= */
+
+.skill-item img {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.skill-item:hover img {
+  transform: scale(1.15) rotate(-5deg);
+}
+
+/* =============================================
+   SKELETON / LOADING STATES
+   ============================================= */
+
+.skeleton {
+  background: linear-gradient(90deg,
+    var(--bg-card) 25%,
+    var(--bg-card2) 50%,
+    var(--bg-card) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* =============================================
+   ACTIVE LINK INDICATOR
+   ============================================= */
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 50%;
+  transform: translateX(-50%);
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* =============================================
+   TIMELINE ANIMATION
+   ============================================= */
+
+.timeline-item {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.timeline-item.animated {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.timeline-item:nth-child(1) { transition-delay: 0s; }
+.timeline-item:nth-child(2) { transition-delay: 0.2s; }
+.timeline-item:nth-child(3) { transition-delay: 0.4s; }
+
+/* =============================================
+   CTA ICON PULSE
+   ============================================= */
+
+.cta-icon {
+  animation: float 4s ease-in-out infinite;
+}
+
+.cta-icon::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(91,94,244,0.3);
+  animation: pulse-ring 3s ease-in-out infinite;
+}
+
+.cta-icon { position: relative; }
+
+/* =============================================
+   HAMBURGER ANIMATION
+   ============================================= */
+
+.hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =============================================
+   SMOOTH FILTER TRANSITION
+   ============================================= */
+
+.project-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.project-card.hide-filter {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+/* =============================================
+   SCROLLBAR
+   ============================================= */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-card2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* =============================================
+   SELECTION
+   ============================================= */
+
+::selection {
+  background: rgba(91, 94, 244, 0.35);
+  color: var(--white);
+}
